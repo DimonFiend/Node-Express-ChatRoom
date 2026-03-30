@@ -1,0 +1,21 @@
+<% if (typeof toast !== 'undefined' && toast.show) { %>
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+        <div id="liveToast" class="toast" role="alert" data-bs-autohide="true" data-bs-delay="3000">
+            <div class="toast-header">
+                <strong class="me-auto">Notification</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body">
+                <%= toast.message %>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            let toastElement = document.getElementById('liveToast');
+            let toast = new bootstrap.Toast(toastElement);
+            toast.show();
+        });
+    </script>
+<% } %>
